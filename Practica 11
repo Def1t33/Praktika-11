@@ -1,0 +1,176 @@
+using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
+
+namespace Praktika
+{
+    class Car
+    {
+        private int speed;
+        public int Speed
+        {
+            get => speed;
+            set
+            {
+                if (value < 0 || value > 300) Console.WriteLine("Скорость должна быть от 0 до 300!");
+                else speed = value;
+            }
+        }
+        public string Model { get; set; } = "Unknown";
+        public Car(int speed, string model)
+        {
+            Speed = speed;
+            Model = model;
+        }
+        public void Drive()
+        {
+            Console.WriteLine($"{Model} едет со скоростью {Speed} км/ч.");
+        }
+    }
+    class Phone
+    {
+        private int battery;
+        public int BatteryLevel
+        {
+            get => battery;
+            set
+            {
+                if (value < 0 || value > 100) Console.WriteLine("Батарея должнат быть от 0 до 100 %!");
+                else battery = value;
+            }
+        }
+        public string Brand { get; init; }
+        public Phone(string brand, int battery)
+        {
+            Brand = brand;
+            BatteryLevel = battery;
+        }
+        public void Use()
+        {
+            battery = battery > 0 ? battery - 10 : 0;
+            Console.WriteLine($"{Brand}: заряд {battery}%.");
+        }
+    }
+    class Book
+    {
+        private string title;
+        public string Title
+        {
+            get => title;
+            set
+            {
+                if (string.IsNullOrEmpty(value)) Console.WriteLine("Ошиька: строка пуста или null");
+                else title = value;
+            }
+        }
+        public int Pages { get; set; } = 1;
+        public bool IsLong => Pages > 300 ? true : false;
+        public Book(string title)
+        {
+            Title = title;
+        }
+        public void Info() { Console.WriteLine($"{title}, страниц: {Pages}, длинная: {IsLong}"); }
+    }
+    class Player
+    {
+        private int level;
+        private int health;
+        public int Level
+        {
+            get => level;
+            set
+            {
+                if (value < 1 || value > 100) Console.WriteLine($"Уровень должен быть от 1 до 100!");
+                else level = value;
+            }
+        }
+        public int Health
+        {
+            get => health;
+            set => health = value > 0 ? value : 0;
+        }
+        public string Name { get; init; }
+        public bool IsAlive { get => health  > 0 ? true : false; }
+        public Player(string name, int level, int health)
+        {
+            Name = name;
+            this.level = level;
+            this.health = health;
+        }
+        public void TakeDamage(int damage)
+        {
+            Health = health > 0 ? health - damage : 0;
+            Console.WriteLine($"Игрок: {Name}, Уровень: {level}, здоровье: {health}, жив: {IsAlive}");
+        }
+    }
+    class Product
+    {
+        private double price;
+        private double discount;
+        public double Price
+        {
+            get => price;
+            set
+            {
+                if (value < 0) Console.WriteLine("Цена не может быть отрицательной");
+                else price = value;
+            }
+        }
+        public double Discount
+        {
+            get => discount;
+            set
+            {
+                if (value < 0 || value > 100) Console.WriteLine("Скидка должна быть от 0 до 100!");
+                else discount = value;
+            }
+        }
+        public double FinalPrice => price * (1 - discount / 100);
+        public string Name { get; set; } = "Без названия";
+        public Product(int price, int discount)
+        {
+            Price = price;
+            Discount = discount;
+        }
+        public void Show() { Console.WriteLine($"{Name}: {FinalPrice} (скида: {Discount}%)."); }
+    }
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Car bmw = new Car(250, "BMW");
+            bmw.Drive();
+            bmw.Speed = -23;
+            bmw.Drive();
+            Console.WriteLine();
+
+            Phone iphone = new Phone("Iphone", 80);
+            iphone.Use();
+            iphone.Use();
+            iphone.Use();
+            iphone.BatteryLevel = 120;
+            Console.WriteLine();
+
+            Book book = new Book("Война и мир");
+            book.Pages = 1200;
+            book.Info();
+            book.Title = "";
+            Book book2 = new Book("Краткая история");
+            book2.Info();
+            Console.WriteLine();
+
+            Player alex = new Player("Alex", 5, 70);
+            alex.TakeDamage(30);
+            alex.TakeDamage(80);
+            alex.Level = -120;
+            Console.WriteLine();
+
+            Product laptop = new Product(1000, 20);
+            laptop.Name = "Ноутбук";
+            laptop.Show();
+            laptop.Discount = 10;
+            laptop.Show();
+            Product product = new Product(-12, -12);            
+            Console.ReadKey();
+        }
+    }
+}
